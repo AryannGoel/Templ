@@ -1,4 +1,4 @@
-import { BarChart3, Calendar, Users, Settings, Bell, Home } from "lucide-react";
+import { BarChart3, Calendar, Users, Settings, Bell, Home, QrCode } from "lucide-react";
 import {
   Sidebar,
   SidebarContent,
@@ -31,6 +31,11 @@ const navigationItems = [
     title: "Queue Control",
     url: "/queue",
     icon: Users,
+  },
+  {
+    title: "QR Scanner",
+    url: "/scanner",
+    icon: QrCode,
   },
   {
     title: "Bookings",

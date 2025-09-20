@@ -6,6 +6,7 @@ import Dashboard from "@/pages/Dashboard";
 import SlotManager from "@/components/SlotManager";
 import QueueControl from "@/components/QueueControl";
 import CrowdHeatmap from "@/components/CrowdHeatmap";
+import QRScanner from "@/components/QRScanner";
 import NotFound from "@/pages/not-found";
 
 // Mock data - todo: remove mock functionality
@@ -99,6 +100,19 @@ function AdminRouter() {
             onPauseResume={(isActive) => console.log('Queue status changed:', isActive)}
             onUpdateMessage={(message) => console.log('Update message:', message)}
             onReset={() => console.log('Reset queue')}
+          />
+        </div>
+      </Route>
+      <Route path="/scanner">
+        <div className="space-y-6" data-testid="page-scanner">
+          <div>
+            <h1 className="text-3xl font-bold tracking-tight">QR Scanner</h1>
+            <p className="text-muted-foreground">
+              Scan devotee QR tickets to check them in
+            </p>
+          </div>
+          <QRScanner
+            onTicketScanned={(ticket) => console.log('Ticket scanned:', ticket)}
           />
         </div>
       </Route>
