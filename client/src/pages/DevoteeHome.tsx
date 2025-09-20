@@ -11,6 +11,7 @@ import {
   Ticket
 } from "lucide-react";
 import { Link } from "wouter";
+import SOSButton from "@/components/SOSButton";
 import templeImage from "@assets/generated_images/Temple_courtyard_background_424111a7.png";
 
 // Mock data - todo: remove mock functionality
@@ -230,6 +231,11 @@ export default function DevoteeHome() {
           </CardContent>
         </Card>
       </div>
+
+      {/* Emergency SOS */}
+      <SOSButton
+        onSOSTriggered={(alert) => console.log('SOS Alert triggered:', alert)}
+      />
     </div>
   );
 }

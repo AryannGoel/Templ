@@ -7,6 +7,7 @@ import SlotManager from "@/components/SlotManager";
 import QueueControl from "@/components/QueueControl";
 import CrowdHeatmap from "@/components/CrowdHeatmap";
 import QRScanner from "@/components/QRScanner";
+import EmergencyAlerts from "@/components/EmergencyAlerts";
 import NotFound from "@/pages/not-found";
 
 // Mock data - todo: remove mock functionality
@@ -113,6 +114,21 @@ function AdminRouter() {
           </div>
           <QRScanner
             onTicketScanned={(ticket) => console.log('Ticket scanned:', ticket)}
+          />
+        </div>
+      </Route>
+      <Route path="/emergency">
+        <div className="space-y-6" data-testid="page-emergency">
+          <div>
+            <h1 className="text-3xl font-bold tracking-tight">Emergency Alerts</h1>
+            <p className="text-muted-foreground">
+              Monitor and respond to emergency situations in the temple
+            </p>
+          </div>
+          <EmergencyAlerts
+            onRespondToAlert={(alertId) => console.log('Responding to alert:', alertId)}
+            onResolveAlert={(alertId) => console.log('Resolving alert:', alertId)}
+            onViewLocation={(location) => console.log('Viewing location:', location)}
           />
         </div>
       </Route>
